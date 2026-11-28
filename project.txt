@@ -1,0 +1,64 @@
+1. bq-shipment:
+
+POST = http://localhost:9013/shipments
+
+{
+    "trackingNumber": "TRK10001",shipments
+    "senderName": "Bhavya",
+    "receiverName": "Rahul",
+    "pickupLocation": "Hyderabad",
+    "deliveryLocation": "Bangalore",
+    "status": "BOOKED",
+    "currentLocation": "Hyderabad"
+}
+
+
+GET = http://localhost:9013/shipments
+
+2  bq_tracking
+
+POST =  http://localhost:9014/tracking
+
+{
+    "trackingNumber": "TRK10001",
+    "location": "Hyderabad",
+    "status": "PICKED_UP",
+    "latitude": 17.3850,
+    "longitude": 78.4867
+}
+
+GET =  http://localhost:9014/tracking
+
+3. bq_notification
+
+POST =  http://localhost:9015/notifications
+
+{
+    "trackingNumber": "TRK10001",
+    "recipient": "Bhavya",
+    "message": "Your shipment has been picked up.",
+    "type": "SMS",
+    "status": "SENT"
+}
+
+
+4. bq_auth
+
+Register:
+
+POST = http://localhost:9012/auth/register
+
+{
+    "name": "Bhavya",
+    "email": "bhavya@gmail.com",
+    "password": "123456"
+}
+
+LOGIN:
+
+POST = http://localhost:9012/auth/login
+
+{
+    "email": "bhavya@gmail.com",
+    "password": "123456"
+}
